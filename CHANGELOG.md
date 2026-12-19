@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.3.0](https://github.com/jackmcpickle/eliteskills/compare/v1.2.15...v1.3.0) (2026-12-19)
+
+### Features
+
+- **elite-testing:** add mutation, property-based, fuzz testing ([#106](https://github.com/jackmcpickle/eliteskills/issues/106)) ([2bdf757](https://github.com/jackmcpickle/eliteskills/commit/2bdf757d492d70f2fdd8f4579c4148fc4685c9fd))
+
+### Bug Fixes
+
+- **deps:** update dependency @lucide/astro to ^0.577.0 ([#52](https://github.com/jackmcpickle/eliteskills/issues/52)) ([00ee6c1](https://github.com/jackmcpickle/eliteskills/commit/00ee6c12ff35728f1426f58766fcfd86d6a52ac1))
+- **deps:** update dependency @lucide/astro to v1 ([#77](https://github.com/jackmcpickle/eliteskills/issues/77)) ([9cea5cf](https://github.com/jackmcpickle/eliteskills/commit/9cea5cf4beca9398564aa6fe7425e3e17c525974))
+- **deps:** update dependency sharp to ^0.35.0 ([#53](https://github.com/jackmcpickle/eliteskills/issues/53)) ([d3afe13](https://github.com/jackmcpickle/eliteskills/commit/d3afe13bfc29612d88693073ab38b954a6cf0985))
+
 ## [1.2.15](https://github.com/jackmcpickle/eliteskills/compare/v1.2.14...v1.2.15) (2026-10-13)
 
 ## [1.2.14](https://github.com/jackmcpickle/eliteskills/compare/v1.2.13...v1.2.14) (2026-10-13)

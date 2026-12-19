@@ -1,6 +1,7 @@
 # Coverage Strategy
 
 ## Contents
+
 - What to measure
 - Setting thresholds
 - Ratchet pattern
@@ -24,13 +25,14 @@ Priority: critical path > branch > line > function.
 
 Start where you are. Don't set 80% on a codebase at 30%.
 
-| Codebase State | Target | Strategy |
-|---|---|---|
-| Greenfield | 80% branch | Enforce from day one |
-| Existing, untested | Current + 5% | Ratchet up over time |
-| Legacy, fragile | Critical paths only | Test what breaks, not everything |
+| Codebase State     | Target              | Strategy                         |
+| ------------------ | ------------------- | -------------------------------- |
+| Greenfield         | 80% branch          | Enforce from day one             |
+| Existing, untested | Current + 5%        | Ratchet up over time             |
+| Legacy, fragile    | Critical paths only | Test what breaks, not everything |
 
 **Per-directory thresholds** are more useful than global:
+
 - `domain/` — 90%+ (pure logic, easy to test)
 - `routes/` — 70%+ (integration tests cover most)
 - `utils/` — 80%+ (pure functions)
@@ -59,23 +61,12 @@ writeFile(".coverage-baseline", current); // commit back
 
 ## Mutation Testing
 
-Coverage tells you code was *executed*. Mutation testing tells you the tests actually *catch bugs*.
-
-**How it works:**
-1. Mutate source code (flip conditions, change operators, remove lines)
-2. Run tests against each mutation
-3. If tests still pass → the "mutant survived" → gap in test quality
-
-**Interpretation:**
-- Mutation score > 80% → strong test suite
-- Survived mutants in domain logic → high priority to fix
-- Survived mutants in error logging → low priority
-
-**When to use:** Periodically (weekly CI job), not on every PR. Mutation testing is slow.
+Coverage shows code was executed, not that tests catch bugs. Pair the coverage gate with a mutation score gate on domain code. See [advanced-testing.md](advanced-testing.md#mutation-testing).
 
 ## What Not to Cover
 
 Exclude from coverage metrics:
+
 - **Generated code** — API clients, ORM types, codegen output
 - **Configuration files** — env loading, constants
 - **Third-party wrappers** — thin wrappers around external SDKs

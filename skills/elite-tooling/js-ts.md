@@ -27,7 +27,7 @@ Astro: `astro check` is the typecheck (it runs tsc plus `.astro` files). Cloudfl
 
 ## Lint: oxlint
 
-Migrate: `npx @oxlint/migrate eslint.config.js --type-aware` writes `.oxlintrc.json`. Legacy `.eslintrc*` goes through `npx @eslint/migrate-config` first. For ESLint plugins oxlint lacks, drop them, or keep ESLint for only those rules with `eslint-plugin-oxlint` turning off the overlap.
+Migrate: `npx @oxlint/migrate@<x.y.z> eslint.config.js --type-aware` writes `.oxlintrc.json`. Legacy `.eslintrc*` goes through `npx @eslint/migrate-config@<x.y.z>` first. For ESLint plugins oxlint lacks, drop them, or keep ESLint for only those rules with `eslint-plugin-oxlint` turning off the overlap.
 
 ```json
 {
@@ -90,14 +90,14 @@ oxfmt: `pnpm add -D oxfmt && pnpm oxfmt --migrate=prettier`, then `pnpm oxfmt` i
 
 ## Tests: Vitest
 
-- From Jest: `npx codemod jest/vitest`, then by hand: `setupFilesAfterEnv` → `test.setupFiles`, `moduleNameMapper` → `resolve.alias`, `@testing-library/jest-dom/vitest`. The migration PR changes only imports and API names.
+- From Jest: `npx codemod@<x.y.z> jest/vitest`, then by hand: `setupFilesAfterEnv` → `test.setupFiles`, `moduleNameMapper` → `resolve.alias`, `@testing-library/jest-dom/vitest`. The migration PR changes only imports and API names.
 - Coverage: `vitest run --coverage` with `provider: "v8"`, reporters `text` and `lcov`. First PR reports only; the threshold or ratchet comes later.
 - Cloudflare Workers: `@cloudflare/vitest-pool-workers` runs tests in workerd with real bindings.
 - Mutation testing (Stryker) and property-based testing (fast-check): **elite-testing**.
 
 ## Dead Code: knip
 
-`npx knip` reports unused files, exports, dependencies, and binaries. Tooling PR adds `knip.json` with the repo's entry points and runs it in CI report-only; fix PRs delete by category (files, then dependencies, then exports); gate PR makes it required.
+`npx knip@<x.y.z>` reports unused files, exports, dependencies, and binaries. Tooling PR adds `knip.json` with the repo's entry points and runs it in CI report-only; fix PRs delete by category (files, then dependencies, then exports); gate PR makes it required.
 
 ## Package Manager Hardening
 

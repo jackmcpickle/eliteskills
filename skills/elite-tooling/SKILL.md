@@ -34,7 +34,7 @@ The rollout spans sessions, so progress lives in a state file outside the worktr
 
 0. **Resume.** If the state file exists: re-run the inventory, check each `plan[].pr` with `gh pr view`, report merged, closed, and drifted PRs, patch the state, and continue from the next PR whose dependencies have merged.
 1. **Inventory.** Run `bash scripts/inventory.sh [repo]` from this skill's directory. It lists stacks, configs, hooks, agent files, CI workflows, unpinned actions, and workflows without `permissions:`. Then read the configs and workflows it found.
-2. **Measure.** Run the existing lint, typecheck, format check, and tests once. Record the failure count per rule or flag; these size the fix PRs and become `baseline_counts`. Dry-run each proposed tool without writing config (`npx oxlint@latest`, `npx oxfmt@latest --check`, `npx knip@latest`) to count what it would flag. Skip anything slower than a few minutes and say so.
+2. **Measure.** Run the existing lint, typecheck, format check, and tests once. Record the failure count per rule or flag; these size the fix PRs and become `baseline_counts`. Dry-run each proposed tool without writing config to count what it would flag. Resolve an exact version first (`npm view oxlint version`) and run that pin (`npx oxlint@<x.y.z>`, `npx oxfmt@<x.y.z> --check`, `npx knip@<x.y.z>`). Skip anything slower than a few minutes and say so.
 3. **Score.** Give every area one status, with the file or command output as evidence:
     - **Missing**: nothing in place
     - **Outdated**: works, but a better tool is now the standard
@@ -82,6 +82,7 @@ Write the report in the conversation. When it is long, also save it to `${TMPDIR
 - Offer the stack's newest fast, strict tool that is gaining adoption (Rust or Go where ready). For a swap, list the rules the team relies on that the new tool lacks.
 - A Good tool stays, even when something newer exists.
 - Use mise for every runtime and CLI. Offer to replace nvm, `.nvmrc`, Volta, Corepack, and asdf. Every tool a later PR adds goes into `mise.toml`.
+- Every one-off tool run names an exact version (`npx <pkg>@<x.y.z>`, `mise x <tool>@<x.y.z> --`), never `@latest` or a bare name: a hijacked release would run with the developer's credentials.
 - One formatter and one linter per language. Turn off lint style rules the formatter owns.
 - Baseline existing violations so the tooling PR is green and the gate only blocks new ones.
 - Git hooks stay fast. Typecheck, build, and tests belong in CI and the agent Stop hook.

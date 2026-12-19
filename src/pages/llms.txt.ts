@@ -67,6 +67,7 @@ Skills are distributed as \`SKILL.md\` files that contain precision-engineered i
 - Comprehensive testing strategies
 - Deployment and CI/CD patterns
 - PR babysitting — reviews, green CI, then merge (never on HITL)
+- Tooling and CI audits — lint, types, hooks, supply chain, GitHub Actions hardening
 
 ## FAQ
 

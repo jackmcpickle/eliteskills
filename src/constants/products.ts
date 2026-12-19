@@ -12,4 +12,5 @@ export const SKILL_SLUG_TO_DIR: Record<string, string> = {
     qa: 'elite-qa',
     validate: 'elite-validate',
     merge: 'elite-merge',
+    tooling: 'elite-tooling',
 };

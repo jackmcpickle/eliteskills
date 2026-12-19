@@ -16,6 +16,7 @@ import {
     Rocket,
     ShieldCheck,
     Sparkles,
+    Wrench,
 } from "@lucide/astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { skillsAddCommand } from "@/constants/skills-install";
@@ -54,7 +55,7 @@ const {
 
 const publishedDir = skillDir(slug!);
 const commandName = publishedDir.replace(/^elite-/, "");
-const iconMap = { ClipboardCheck, Database, FlaskConical, GitBranch, GitMerge, Globe, Layers, MonitorPlay, Palette, Rocket, ShieldCheck, Sparkles };
+const iconMap = { ClipboardCheck, Database, FlaskConical, GitBranch, GitMerge, Globe, Layers, MonitorPlay, Palette, Rocket, ShieldCheck, Sparkles, Wrench };
 const Icon = iconMap[icon as keyof typeof iconMap] ?? Sparkles;
 ---
 

@@ -131,13 +131,31 @@ test("parser rejects garbage without throwing unexpected errors", () => {
   }));
 });
 
-test("API returns 4xx, never 5xx, for any body", async () => {
+const post = (body: unknown) =>
+  app.request("/api/resources", { method: "POST", body: JSON.stringify(body) });
+
+// Robustness: arbitrary JSON never crashes the server
+test("API never returns 5xx for any JSON body", async () => {
   await fc.assert(fc.asyncProperty(fc.jsonValue(), async (body) => {
-    const res = await app.request("/api/resources", { method: "POST", body: JSON.stringify(body) });
-    expect(res.status).toBeLessThan(500);
+    expect((await post(body)).status).toBeLessThan(500);
+  }), { numRuns: 200 });
+});
+
+// Validation: schema-invalid bodies are rejected, never accepted
+const invalidBody = fc.oneof(
+  fc.record({ name: fc.oneof(fc.integer(), fc.constant(""), fc.constant(null)) }),
+  fc.record({ unexpected: fc.string() }),
+  fc.array(fc.jsonValue()),
+);
+
+test("API rejects schema-invalid bodies with 400", async () => {
+  await fc.assert(fc.asyncProperty(invalidBody, async (body) => {
+    expect((await post(body)).status).toBe(400);
   }), { numRuns: 200 });
 });
 ```
+
+`< 500` alone also passes when garbage gets a 2xx, so pair the no-crash property with a rejection property on inputs you know are invalid.
 
 Save every crashing input to a corpus and replay it as a regression test.
 

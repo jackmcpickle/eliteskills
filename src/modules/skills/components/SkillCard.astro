@@ -1,19 +1,6 @@
 ---
-import {
-    Check,
-    ClipboardCheck,
-    Database,
-    FlaskConical,
-    GitBranch,
-    GitMerge,
-    Globe,
-    Layers,
-    MonitorPlay,
-    Palette,
-    Rocket,
-    ShieldCheck,
-    Sparkles,
-} from "@lucide/astro";
+import { Check } from "@lucide/astro";
+import { skillIcon } from "../icons";
 interface Props {
     title: string;
     description: string;
@@ -36,8 +23,7 @@ const {
     released = false,
 } = Astro.props;
 
-const iconMap = { ClipboardCheck, Database, FlaskConical, GitBranch, GitMerge, Globe, Layers, MonitorPlay, Palette, Rocket, ShieldCheck, Sparkles };
-const Icon = iconMap[icon as keyof typeof iconMap] ?? Sparkles;
+const Icon = skillIcon(icon);
 ---
 
 <div

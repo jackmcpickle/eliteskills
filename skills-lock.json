@@ -1,6 +1,6 @@
 {
     "lockVersion": 2,
-    "generatedAt": "2026-12-19T02:24:36.193Z",
+    "generatedAt": "2026-12-19T05:06:06.858Z",
     "skills": {
         "elite-backend": {
             "version": "4.0.0",
@@ -14,7 +14,7 @@
         },
         "elite-deploy": {
             "version": "1.0.0",
-            "contentHash": "10a24f9f3767c2c4abaaca8162dd2953eab01313df0db33af6f6ea0a8255940d",
+            "contentHash": "cd632cbbaa01cdaeef57c60637ee7c852de247b39bb9d90fa81d6e45f7e392a9",
             "files": 5
         },
         "elite-feature": {
@@ -51,6 +51,11 @@
             "version": "1.0.0",
             "contentHash": "037250afa6131bf66d51f2353641b1c56cdacb5128c3c47e7e3a6737427d3c7a",
             "files": 6
+        },
+        "elite-tooling": {
+            "version": "1.0.0",
+            "contentHash": "9d24208203681c8f0f537a3165034f0e649429a611b1af0b23fa65ba0cf5c007",
+            "files": 7
         },
         "elite-validate": {
             "version": "1.1.0",

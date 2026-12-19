@@ -14,6 +14,8 @@ Design production-grade pipelines and deployment strategies. Assess the project,
 2. **Recommend** — propose CI pipeline structure + deployment strategy
 3. **Implement** — create pipeline config, deploy scripts, migration plan
 
+Auditing and upgrading an existing repo's lint, types, hooks, supply chain, or GitHub Actions security is **elite-tooling**.
+
 ## CI Pipeline Design
 
 See [ci-pipeline.md](ci-pipeline.md) for detailed patterns.
@@ -31,19 +33,19 @@ lint → format-check → typecheck → test → build → deploy
 
 Every PR should pass these before merge:
 
-| Gate | Purpose | Blocks merge? |
-|---|---|---|
-| **Code linting** | Static analysis, style rules, security patterns | Yes |
-| **Code formatting** | Format check (not auto-fix) — committed code must be formatted | Yes |
-| **Type checking** | Strict mode, no implicit any | Yes |
-| **Unit + integration tests** | Core logic verified | Yes |
-| **Build succeeds** | Production build completes | Yes |
-| **Coverage gate** | Coverage doesn't drop (ratchet) | Yes |
-| **Type generation check** | Generated types match committed | Yes |
-| **Dependency audit** | No known vulnerabilities | Advisory |
-| **Bundle size** | No unexpected size increase | Advisory |
-| **Documentation check** | Changed APIs have updated docs | Advisory |
-| **E2E tests** | Full user flows | On main only |
+| Gate                         | Purpose                                                        | Blocks merge? |
+| ---------------------------- | -------------------------------------------------------------- | ------------- |
+| **Code linting**             | Static analysis, style rules, security patterns                | Yes           |
+| **Code formatting**          | Format check (not auto-fix) — committed code must be formatted | Yes           |
+| **Type checking**            | Strict mode, no implicit any                                   | Yes           |
+| **Unit + integration tests** | Core logic verified                                            | Yes           |
+| **Build succeeds**           | Production build completes                                     | Yes           |
+| **Coverage gate**            | Coverage doesn't drop (ratchet)                                | Yes           |
+| **Type generation check**    | Generated types match committed                                | Yes           |
+| **Dependency audit**         | No known vulnerabilities                                       | Advisory      |
+| **Bundle size**              | No unexpected size increase                                    | Advisory      |
+| **Documentation check**      | Changed APIs have updated docs                                 | Advisory      |
+| **E2E tests**                | Full user flows                                                | On main only  |
 
 ### Type Generation Check
 

@@ -1,10 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { ClipboardCheck, Database, Layers, Palette, Rocket, ShieldCheck, Sparkles, FlaskConical, GitBranch, GitMerge, Globe, MonitorPlay } from '@lucide/astro';
+import { skillIcon } from '@/modules/skills/icons';
 
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 
-const iconMap = { ClipboardCheck, Database, Layers, Palette, Rocket, ShieldCheck, Sparkles, FlaskConical, GitBranch, GitMerge, Globe, MonitorPlay };
 ---
 
 <section id="skills" class="relative py-16 sm:py-24 lg:py-32 px-6 overflow-x-clip">
@@ -21,7 +20,7 @@ const iconMap = { ClipboardCheck, Database, Layers, Palette, Rocket, ShieldCheck
 
 		<div class="snake-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-xl border border-border overflow-hidden bg-border">
 			{skills.map((skill, i) => {
-				const Icon = iconMap[skill.data.icon as keyof typeof iconMap] ?? Sparkles;
+				const Icon = skillIcon(skill.data.icon);
 				const slug = skill.id.replace(/\.md$/, '');
 				const { released } = skill.data;
 				const href = `/skills/${slug}`;

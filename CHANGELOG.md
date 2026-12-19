@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.0](https://github.com/jackmcpickle/eliteskills/compare/v1.3.0...v1.4.0) (2026-12-19)
+
+### Features
+
+- **elite-tooling:** add tooling and CI audit skill ([#107](https://github.com/jackmcpickle/eliteskills/issues/107)) ([81a3bd5](https://github.com/jackmcpickle/eliteskills/commit/81a3bd5aad65900ad62075ed8857bc9424016191))
+
 ## [1.3.0](https://github.com/jackmcpickle/eliteskills/compare/v1.2.15...v1.3.0) (2026-12-19)
 
 ### Features

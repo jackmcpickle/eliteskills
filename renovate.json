@@ -4,5 +4,17 @@
     "automerge": true,
     "platformAutomerge": false,
     "automergeType": "pr",
-    "automergeStrategy": "squash"
+    "automergeStrategy": "squash",
+    "packageRules": [
+        {
+            "description": "Major versions need a person to merge them.",
+            "matchUpdateTypes": ["major"],
+            "automerge": false
+        },
+        {
+            "description": "@astrojs/check supports TypeScript 5 and 6 only. Remove once it supports 7.",
+            "matchPackageNames": ["typescript"],
+            "allowedVersions": "<7"
+        }
+    ]
 }

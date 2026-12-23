@@ -12,7 +12,7 @@ For distinctive visual design, user invokes elite-style. For React islands in a 
 
 ## Stack
 
-Astro 5, Tailwind v4 (`@tailwindcss/vite`), strict TypeScript, oxfmt, `astro check`, `@astrojs/sitemap`.
+Latest Astro, Tailwind v4 (`@tailwindcss/vite`), strict TypeScript (newest version `@astrojs/check` supports), oxfmt, `astro check`, `@astrojs/sitemap`.
 
 ## Workflow
 

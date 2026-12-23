@@ -52,7 +52,7 @@ Use `@/` alias within the app package. Deploy each app independently.
 
 ## Stack
 
-- **Astro 5** — static-first
+- **Astro** (latest) — static-first
 - **Tailwind CSS 4** — via `@tailwindcss/vite` plugin
 - **TypeScript** — strict mode
 - **oxfmt** — formatting

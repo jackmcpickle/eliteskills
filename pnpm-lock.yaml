@@ -28,7 +28,7 @@ importers:
         version: 5.18.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.64.6)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.9.1)
       fflate:
         specifier: ^0.8.2
-        version: 0.8.3
+        version: 0.8.4
       sharp:
         specifier: ^0.35.0
         version: 0.35.5(@types/node@26.6.12)
@@ -3273,8 +3273,8 @@ packages:
   fflate@0.8.2:
     resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
   figures@6.1.0:
     resolution: {integrity: sha512-d+l3qxjSesT4V7v2fh+QnmFnUWv9lSpjarhShNTgBOfA0ttejbQUAlHLitbjkoRiDulW0OPoQPYIGhIC8ohejg==}
@@ -7844,7 +7844,7 @@ snapshots:
 
   fflate@0.8.2: {}
 
-  fflate@0.8.3: {}
+  fflate@0.8.4: {}
 
   figures@6.1.0:
     dependencies:

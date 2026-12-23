@@ -46,11 +46,13 @@ jobs:
           version="$(node -p "require('./package.json').version")"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
+      # Before npm: if main has moved, nothing has gone out yet and the next
+      # run releases both changes. Atomic, so the tag never lands alone.
+      - name: Push release commit and tag
+        run: git push --atomic --follow-tags origin HEAD:main
+
       - name: Publish to npm
         run: npm publish --access public
-
-      - name: Push release commit and tag
-        run: git push --follow-tags origin HEAD:main
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3

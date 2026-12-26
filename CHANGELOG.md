@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.24](https://github.com/jackmcpickle/eliteskills/compare/v1.4.23...v1.4.24) (2026-12-26)
+
+### Bug Fixes
+
+- **deps:** update dependency typescript to v6 ([#127](https://github.com/jackmcpickle/eliteskills/issues/127)) ([621f3d3](https://github.com/jackmcpickle/eliteskills/commit/621f3d33573b3bcd021e3fe38a3a93906a0c1c6a))
+
 ## [1.4.23](https://github.com/jackmcpickle/eliteskills/compare/v1.4.22...v1.4.23) (2026-12-26)
 
 ## [1.4.22](https://github.com/jackmcpickle/eliteskills/compare/v1.4.21...v1.4.22) (2026-12-26)

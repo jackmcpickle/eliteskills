@@ -29,6 +29,7 @@
         "fmt": "oxfmt \"**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,css,astro}\" --write",
         "vitest": "vitest run --coverage.enabled",
         "test:e2e": "playwright test --grep-invert \"@llm|@live\"",
+        "test:e2e:worker": "E2E_TARGET=worker pnpm test:e2e",
         "test:llm": "playwright test --grep @llm --workers=4",
         "test:skills": "playwright test --grep @llm tests/e2e/skill-quality.spec.ts",
         "test:live-agent": "playwright test --grep @live",

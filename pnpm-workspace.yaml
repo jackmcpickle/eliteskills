@@ -1,0 +1,6 @@
+# Only these may run install scripts; pnpm 11+ fails on any that are undecided.
+# They ship prebuilt binaries, so their scripts aren't needed.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  workerd: false

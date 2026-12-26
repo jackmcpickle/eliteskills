@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.22](https://github.com/jackmcpickle/eliteskills/compare/v1.4.21...v1.4.22) (2026-12-26)
+
+## [1.4.21](https://github.com/jackmcpickle/eliteskills/compare/v1.4.20...v1.4.21) (2026-12-26)
+
+## [1.4.20](https://github.com/jackmcpickle/eliteskills/compare/v1.4.19...v1.4.20) (2026-12-26)
+
+## [1.4.19](https://github.com/jackmcpickle/eliteskills/compare/v1.4.18...v1.4.19) (2026-12-25)
+
+## [1.4.18](https://github.com/jackmcpickle/eliteskills/compare/v1.4.17...v1.4.18) (2026-12-25)
+
 ## [1.4.17](https://github.com/jackmcpickle/eliteskills/compare/v1.4.16...v1.4.17) (2026-12-25)
 
 ## [1.4.16](https://github.com/jackmcpickle/eliteskills/compare/v1.4.15...v1.4.16) (2026-12-25)

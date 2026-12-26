@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.29](https://github.com/jackmcpickle/eliteskills/compare/v1.4.28...v1.4.29) (2026-12-26)
+
+### Bug Fixes
+
+- **deps:** update astro to v7 with cloudflare adapter v14 ([#76](https://github.com/jackmcpickle/eliteskills/issues/76)) ([81b5fb7](https://github.com/jackmcpickle/eliteskills/commit/81b5fb796871769d47369b5d3d9644cfa4d1f32a))
+
 ## [1.4.28](https://github.com/jackmcpickle/eliteskills/compare/v1.4.27...v1.4.28) (2026-12-26)
 
 ## [1.4.27](https://github.com/jackmcpickle/eliteskills/compare/v1.4.26...v1.4.27) (2026-12-26)

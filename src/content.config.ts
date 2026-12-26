@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { defineCollection } from 'astro:content';
 
 const skills = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
     schema: z.object({
         title: z.string(),
         description: z.string(),
@@ -24,7 +26,7 @@ const skills = defineCollection({
 });
 
 const benefits = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/benefits' }),
     schema: z.object({
         title: z.string(),
         description: z.string(),
@@ -34,7 +36,7 @@ const benefits = defineCollection({
 });
 
 const pricing = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/pricing' }),
     schema: z.object({
         title: z.string(),
         price: z.number(),

@@ -1,29 +1,29 @@
 ---
 export const prerender = true;
 
-import { getCollection } from "astro:content";
-import { Check } from "@lucide/astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { skillsAddCommand } from "@/constants/skills-install";
-import { skillDir } from "@/utils/skill-command";
-import { skillIcon } from "@/modules/skills/icons";
+import { Check } from '@lucide/astro';
+import { getCollection } from 'astro:content';
+import { skillsAddCommand } from '@/constants/skills-install';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
     SkillStructure,
     SkillExamples,
     SkillBestPractices,
     SkillUsageLinks,
-} from "@/modules/skills";
+} from '@/modules/skills';
+import { skillIcon } from '@/modules/skills/icons';
+import { skillDir } from '@/utils/skill-command';
 
 export async function getStaticPaths() {
-    const skills = await getCollection("skills");
-    return skills.map((s) => ({ params: { slug: s.id.replace(/\.md$/, "") } }));
+    const skills = await getCollection('skills');
+    return skills.map((s) => ({ params: { slug: s.id.replace(/\.md$/, '') } }));
 }
 
 const { slug } = Astro.params;
-const skills = await getCollection("skills");
-const skill = skills.find((s) => s.id.replace(/\.md$/, "") === slug);
+const skills = await getCollection('skills');
+const skill = skills.find((s) => s.id.replace(/\.md$/, '') === slug);
 
-if (!skill) return Astro.redirect("/skills");
+if (!skill) return Astro.redirect('/skills');
 
 const {
     title,
@@ -38,19 +38,22 @@ const {
     structure,
 } = skill.data;
 
-
 const publishedDir = skillDir(slug!);
-const commandName = publishedDir.replace(/^elite-/, "");
+const commandName = publishedDir.replace(/^elite-/, '');
 const Icon = skillIcon(icon);
 ---
 
-<BaseLayout title={`${title} — Elite Skills`} description={description} ogImage={`https://eliteskills.ai/og/${slug}.png`}>
-    <main id="main-content" class="relative pt-20 pb-16 sm:py-24 lg:py-32 px-4 sm:px-6 overflow-x-clip">
+<BaseLayout
+    title={`${title} — Elite Skills`}
+    description={description}
+    ogImage={`https://eliteskills.ai/og/${slug}.png`}
+>
+    <main
+        id="main-content"
+        class="relative pt-20 pb-16 sm:py-24 lg:py-32 px-4 sm:px-6 overflow-x-clip"
+    >
         <!-- Ambient glow -->
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 size-125 rounded-full bg-neon-cyan/5 blur-[140px] pointer-events-none"
-        >
-        </div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 size-125 rounded-full bg-neon-cyan/5 blur-[140px] pointer-events-none"></div>
 
         <div class="relative max-w-3xl mx-auto min-w-0">
             <!-- Header -->
@@ -59,35 +62,34 @@ const Icon = skillIcon(icon);
                     class="flex shrink-0 items-center justify-center size-12 sm:size-16 rounded-xl bg-neon-cyan-glow border border-neon-cyan-dim text-neon-cyan"
                     transition:name={`skill-icon-${slug}`}
                 >
-                    <Icon class="size-6 sm:size-7" aria-hidden="true" />
+                    <Icon
+                        class="size-6 sm:size-7"
+                        aria-hidden="true"
+                    />
                 </div>
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <!-- oxfmt-ignore -->
                         <h1
                             class="font-display text-3xl sm:text-5xl font-800 tracking-tight break-words"
                             transition:name={`skill-title-${slug}`}
                         >
                             <span class="text-white">/elite-</span><span class="text-neon-cyan">{commandName}</span>
                         </h1>
-                        {
-                            !released && (
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-neon-amber/40 bg-neon-amber/10 font-mono text-xs text-neon-amber tracking-wider uppercase">
-                                    Coming Soon
-                                </span>
-                            )
-                        }
-                        {
-                            isNew && (
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-neon-cyan/40 bg-neon-cyan/10 font-mono text-xs text-neon-cyan tracking-wider uppercase animate-pulse">
-                                    New
-                                </span>
-                            )
-                        }
+                        {!released && (
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-neon-amber/40 bg-neon-amber/10 font-mono text-xs text-neon-amber tracking-wider uppercase">
+                                Coming Soon
+                            </span>
+                        )}
+                        {isNew && (
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-neon-cyan/40 bg-neon-cyan/10 font-mono text-xs text-neon-cyan tracking-wider uppercase animate-pulse">
+                                New
+                            </span>
+                        )}
                     </div>
-                    <span
-                        class="font-mono text-[10px] text-ghost tracking-[0.3em] uppercase"
-                        >Skill {String(order).padStart(2, "0")}</span
-                    >
+                    <span class="font-mono text-[10px] text-ghost tracking-[0.3em] uppercase">
+                        Skill {String(order).padStart(2, '0')}
+                    </span>
                 </div>
             </div>
 
@@ -96,70 +98,73 @@ const Icon = skillIcon(icon);
             </p>
 
             <!-- Highlights -->
-            {
-                highlights.length > 0 && (
-                    <div class="mb-12">
-                        <h2 class="font-mono text-xs text-neon-amber tracking-[0.3em] uppercase mb-5">
-                            What It Covers
-                        </h2>
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            {highlights.map((highlight) => (
-                                <li class="flex items-start gap-3 text-sm">
-                                    <div class="flex items-center justify-center size-6 rounded bg-neon-cyan-glow text-neon-cyan shrink-0 mt-0.5">
-                                        <Check
-                                            class="size-3.5"
-                                            aria-hidden="true"
-                                        />
-                                    </div>
-                                    <span class="text-cloud">{highlight}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )
-            }
+            {highlights.length > 0 && (
+                <div class="mb-12">
+                    <h2 class="font-mono text-xs text-neon-amber tracking-[0.3em] uppercase mb-5">
+                        What It Covers
+                    </h2>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {highlights.map((highlight) => (
+                            <li class="flex items-start gap-3 text-sm">
+                                <div class="flex items-center justify-center size-6 rounded bg-neon-cyan-glow text-neon-cyan shrink-0 mt-0.5">
+                                    <Check
+                                        class="size-3.5"
+                                        aria-hidden="true"
+                                    />
+                                </div>
+                                <span class="text-cloud">{highlight}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
 
             <!-- Install command -->
-            {
-                released ? (
-                    <div class="rounded-lg border border-border bg-surface/50 p-4 sm:p-6 min-w-0">
-                        <h3 class="font-mono text-xs text-neon-cyan tracking-[0.3em] uppercase mb-3">Install This Skill</h3>
-                        <div class="mb-3 min-w-0 overflow-x-auto overscroll-x-contain rounded-lg bg-void/50 border border-border px-3 py-3 sm:px-4">
-                            <code class="block w-max max-w-none font-mono text-xs sm:text-sm text-neon-cyan whitespace-nowrap select-all">{skillsAddCommand({ skill: publishedDir })}</code>
-                        </div>
-                        <p class="font-mono text-xs text-ghost">
-                            Or install all skills:
-                        </p>
-                        <div class="mt-2 min-w-0 overflow-x-auto overscroll-x-contain">
-                            <code class="block w-max font-mono text-xs text-mist whitespace-nowrap select-all">{skillsAddCommand()}</code>
-                        </div>
+            {released ? (
+                <div class="rounded-lg border border-border bg-surface/50 p-4 sm:p-6 min-w-0">
+                    <h3 class="font-mono text-xs text-neon-cyan tracking-[0.3em] uppercase mb-3">
+                        Install This Skill
+                    </h3>
+                    <div class="mb-3 min-w-0 overflow-x-auto overscroll-x-contain rounded-lg bg-void/50 border border-border px-3 py-3 sm:px-4">
+                        <code class="block w-max max-w-none font-mono text-xs sm:text-sm text-neon-cyan whitespace-nowrap select-all">
+                            {skillsAddCommand({ skill: publishedDir })}
+                        </code>
                     </div>
-                ) : (
-                    <span class="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-ghost/30 text-ghost font-mono font-700 text-sm tracking-wide uppercase cursor-default">
-                        Coming Soon
-                    </span>
-                )
-            }
+                    <p class="font-mono text-xs text-ghost">
+                        Or install all skills:
+                    </p>
+                    <div class="mt-2 min-w-0 overflow-x-auto overscroll-x-contain">
+                        <code class="block w-max font-mono text-xs text-mist whitespace-nowrap select-all">
+                            {skillsAddCommand()}
+                        </code>
+                    </div>
+                </div>
+            ) : (
+                <span class="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-ghost/30 text-ghost font-mono font-700 text-sm tracking-wide uppercase cursor-default">
+                    Coming Soon
+                </span>
+            )}
 
-            {
-                released && (
-                    <>
-                        {structure.length > 0 && (
-                            <SkillStructure
-                                slug={slug!}
-                                structure={structure}
-                            />
-                        )}
-                        {examples.length > 0 && (
-                            <SkillExamples slug={slug!} examples={examples} />
-                        )}
-                        {bestPractices.length > 0 && (
-                            <SkillBestPractices bestPractices={bestPractices} />
-                        )}
-                        <SkillUsageLinks />
-                    </>
-                )
-            }
+            {released && (
+                <>
+                    {structure.length > 0 && (
+                        <SkillStructure
+                            slug={slug!}
+                            structure={structure}
+                        />
+                    )}
+                    {examples.length > 0 && (
+                        <SkillExamples
+                            slug={slug!}
+                            examples={examples}
+                        />
+                    )}
+                    {bestPractices.length > 0 && (
+                        <SkillBestPractices bestPractices={bestPractices} />
+                    )}
+                    <SkillUsageLinks />
+                </>
+            )}
         </div>
     </main>
 </BaseLayout>

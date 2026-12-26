@@ -1,30 +1,31 @@
 ---
-import { getCollection } from "astro:content";
-import SkillCard from "./SkillCard.astro";
+import { getCollection } from 'astro:content';
+import SkillCard from './SkillCard.astro';
 
-const skills = (await getCollection("skills")).sort(
+const skills = (await getCollection('skills')).sort(
     (a, b) => a.data.order - b.data.order,
 );
 ---
 
-<section id="main-content" class="relative pb-16 sm:pb-24 lg:pb-32 px-4 sm:px-6">
+<section
+    id="main-content"
+    class="relative pb-16 sm:pb-24 lg:pb-32 px-4 sm:px-6"
+>
     <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8 min-w-0">
-        {
-            skills.map((skill, i) => {
-                const slug = skill.id.replace(/\.md$/, "");
-                return (
-                    <SkillCard
-                        title={skill.data.title}
-                        description={skill.data.description}
-                        icon={skill.data.icon}
-                        order={skill.data.order}
-                        highlights={skill.data.highlights}
-                        index={i}
-                        slug={slug}
-                        released={skill.data.released}
-                    />
-                );
-            })
-        }
+        {skills.map((skill, i) => {
+            const slug = skill.id.replace(/\.md$/, '');
+            return (
+                <SkillCard
+                    title={skill.data.title}
+                    description={skill.data.description}
+                    icon={skill.data.icon}
+                    order={skill.data.order}
+                    highlights={skill.data.highlights}
+                    index={i}
+                    slug={slug}
+                    released={skill.data.released}
+                />
+            );
+        })}
     </div>
 </section>

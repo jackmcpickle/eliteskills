@@ -1,6 +1,6 @@
 {
     "name": "eliteskills",
-    "version": "1.4.25",
+    "version": "1.4.27",
     "description": "High-quality agent skills for AI coding assistants.",
     "homepage": "https://eliteskills.ai",
     "license": "MIT",
@@ -74,7 +74,7 @@
         "dotenv": "^18.0.0",
         "husky": "^9.1.7",
         "lint-staged": "^17.0.0",
-        "oxfmt": "^0.74.0",
+        "oxfmt": "^0.84.0",
         "oxlint": "^1.49.0",
         "oxlint-tsgolint": "^7.0.0",
         "prettier-plugin-astro": "^1.0.0",
@@ -85,7 +85,7 @@
     "lint-staged": {
         "**/*.{ts,tsx,js,mjs,cjs,astro}": [
             "oxfmt --write --no-error-on-unmatched-pattern",
-            "oxlint --fix --quiet"
+            "oxlint --fix --quiet --no-error-on-unmatched-pattern"
         ],
         "**/*.{md,json,css,html}": [
             "oxfmt --write --no-error-on-unmatched-pattern"
@@ -103,7 +103,7 @@
             ]
         }
     },
-    "packageManager": "pnpm@10.34.10",
+    "packageManager": "pnpm@12.31.0",
     "commit-and-tag-version": {
         "releaseCommitMessageFormat": "chore(release): {{currentTag}} [skip ci]",
         "scripts": {

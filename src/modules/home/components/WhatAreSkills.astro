@@ -1,27 +1,27 @@
 ---
+import { FileText, Wrench, Cpu } from '@lucide/astro';
 import FeatureCard from '@/components/FeatureCard.astro';
 import TerminalBlock from '@/components/TerminalBlock.astro';
-import { FileText, Wrench, Cpu } from '@lucide/astro';
 
 const features = [
-	{
-		icon: 'FileText',
-		title: 'Drop-in Instructions',
-		description:
-			'Skills are .md files in .claude/skills/. Your AI reads them before writing code.',
-	},
-	{
-		icon: 'Wrench',
-		title: 'Tool-Agnostic',
-		description:
-			'Works with Claude Code, Codex, Cursor, Antigravity. Same file, any tool.',
-	},
-	{
-		icon: 'Cpu',
-		title: 'Architecture, Not Vibes',
-		description:
-			'Encodes real patterns — component structures, state machines, error handling — not generic prompts.',
-	},
+    {
+        icon: 'FileText',
+        title: 'Drop-in Instructions',
+        description:
+            'Skills are .md files in .claude/skills/. Your AI reads them before writing code.',
+    },
+    {
+        icon: 'Wrench',
+        title: 'Tool-Agnostic',
+        description:
+            'Works with Claude Code, Codex, Cursor, Antigravity. Same file, any tool.',
+    },
+    {
+        icon: 'Cpu',
+        title: 'Architecture, Not Vibes',
+        description:
+            'Encodes real patterns — component structures, state machines, error handling — not generic prompts.',
+    },
 ];
 
 const iconMap = { FileText, Wrench, Cpu };
@@ -44,56 +44,85 @@ const skillSnippet = `# React Component Skill
 - Focus management on route transitions`;
 
 const docLinks = [
-	{ label: 'Claude Code Skills', href: 'https://code.claude.com/docs/en/skills' },
-	{ label: 'OpenAI Codex Skills', href: 'https://developers.openai.com/codex/skills/' },
-	{ label: 'Google Antigravity Skills', href: 'https://antigravity.google/docs/skills' },
-	{ label: 'Cursor Skills', href: 'https://cursor.com/docs/context/skills' },
+    {
+        label: 'Claude Code Skills',
+        href: 'https://code.claude.com/docs/en/skills',
+    },
+    {
+        label: 'OpenAI Codex Skills',
+        href: 'https://developers.openai.com/codex/skills/',
+    },
+    {
+        label: 'Google Antigravity Skills',
+        href: 'https://antigravity.google/docs/skills',
+    },
+    { label: 'Cursor Skills', href: 'https://cursor.com/docs/context/skills' },
 ];
 ---
 
 <section class="relative py-16 sm:py-24 lg:py-32 px-6 overflow-x-clip">
-	<!-- Ambient glow -->
-	<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full bg-neon-cyan/5 blur-[140px] pointer-events-none"></div>
+    <!-- Ambient glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full bg-neon-cyan/5 blur-[140px] pointer-events-none"></div>
 
-	<div class="relative max-w-5xl mx-auto min-w-0">
-		<!-- Section header -->
-		<div class="text-center mb-10 sm:mb-16 lg:mb-20">
-			<p class="reveal font-mono text-xs text-neon-cyan tracking-[0.3em] uppercase mb-4">How It Works</p>
-			<h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-800 text-white tracking-tight">
-				What Are Skills?
-			</h2>
-			<p class="reveal reveal-delay-2 mt-4 max-w-xl mx-auto text-mist">
-				Markdown files that teach your AI how to write code the way you want. Drop them in, and every generation follows your architecture.
-			</p>
-		</div>
+    <div class="relative max-w-5xl mx-auto min-w-0">
+        <!-- Section header -->
+        <div class="text-center mb-10 sm:mb-16 lg:mb-20">
+            <p class="reveal font-mono text-xs text-neon-cyan tracking-[0.3em] uppercase mb-4">
+                How It Works
+            </p>
+            <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-800 text-white tracking-tight">
+                What Are Skills?
+            </h2>
+            <p class="reveal reveal-delay-2 mt-4 max-w-xl mx-auto text-mist">
+                Markdown files that teach your AI how to write code the way you
+                want. Drop them in, and every generation follows your
+                architecture.
+            </p>
+        </div>
 
-		<!-- Two-column layout: features + terminal -->
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-			<!-- Feature cards -->
-			<div class="space-y-6">
-				{features.map((feature, i) => {
-					const Icon = iconMap[feature.icon as keyof typeof iconMap];
-					return (
-						<FeatureCard title={feature.title} description={feature.description} index={i}>
-							<Icon slot="icon" class="size-6" aria-hidden="true" />
-						</FeatureCard>
-					);
-				})}
-			</div>
+        <!-- Two-column layout: features + terminal -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <!-- Feature cards -->
+            <div class="space-y-6">
+                {features.map((feature, i) => {
+                    const Icon = iconMap[feature.icon as keyof typeof iconMap];
+                    return (
+                        <FeatureCard
+                            title={feature.title}
+                            description={feature.description}
+                            index={i}
+                        >
+                            <Icon
+                                slot="icon"
+                                class="size-6"
+                                aria-hidden="true"
+                            />
+                        </FeatureCard>
+                    );
+                })}
+            </div>
 
-			<!-- Terminal preview -->
-			<TerminalBlock label=".claude/skills/react/SKILL.md" class="reveal reveal-delay-2 scroll-border-trace min-w-0">
-				<pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-cloud whitespace-pre-wrap break-words"><code set:text={skillSnippet} /></pre>
-			</TerminalBlock>
-		</div>
+            <!-- Terminal preview -->
+            <TerminalBlock
+                label=".claude/skills/react/SKILL.md"
+                class="reveal reveal-delay-2 scroll-border-trace min-w-0"
+            >
+                <pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-cloud whitespace-pre-wrap break-words"><code set:text={skillSnippet} /></pre>
+            </TerminalBlock>
+        </div>
 
-		<!-- Doc links -->
-		<div class="reveal reveal-delay-4 flex flex-wrap justify-center gap-x-6 gap-y-2 mt-10 sm:mt-16">
-			{docLinks.map((link) => (
-				<a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-mono text-xs text-ghost hover:text-neon-cyan transition-colors">
-					{link.label} &rarr;
-				</a>
-			))}
-		</div>
-	</div>
+        <!-- Doc links -->
+        <div class="reveal reveal-delay-4 flex flex-wrap justify-center gap-x-6 gap-y-2 mt-10 sm:mt-16">
+            {docLinks.map((link) => (
+                <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 items-center font-mono text-xs text-ghost hover:text-neon-cyan transition-colors"
+                >
+                    {link.label} &rarr;
+                </a>
+            ))}
+        </div>
+    </div>
 </section>

@@ -1,28 +1,28 @@
 ---
+import { Bot, Code, ShieldCheck } from '@lucide/astro';
 import FeatureCard from '@/components/FeatureCard.astro';
 import TerminalBlock from '@/components/TerminalBlock.astro';
 import { skillsAddCommand } from '@/constants/skills-install';
-import { Bot, Code, ShieldCheck } from '@lucide/astro';
 
 const features = [
-	{
-		icon: 'Code',
-		title: 'CLI Installation',
-		description:
-			'Install skills directly into your project with a single command. Works with Claude Code, Cursor, Codex, and 40+ more agents.',
-	},
-	{
-		icon: 'ShieldCheck',
-		title: 'Open Source',
-		description:
-			'All skills are MIT licensed and available on GitHub. Browse, fork, and contribute improvements back to the community.',
-	},
-	{
-		icon: 'Bot',
-		title: 'Agent-Ready Skills',
-		description:
-			'Skills are structured for machine consumption. Your AI agents parse, apply, and chain them without manual setup.',
-	},
+    {
+        icon: 'Code',
+        title: 'CLI Installation',
+        description:
+            'Install skills directly into your project with a single command. Works with Claude Code, Cursor, Codex, and 40+ more agents.',
+    },
+    {
+        icon: 'ShieldCheck',
+        title: 'Open Source',
+        description:
+            'All skills are MIT licensed and available on GitHub. Browse, fork, and contribute improvements back to the community.',
+    },
+    {
+        icon: 'Bot',
+        title: 'Agent-Ready Skills',
+        description:
+            'Skills are structured for machine consumption. Your AI agents parse, apply, and chain them without manual setup.',
+    },
 ];
 
 const iconMap = { Code, ShieldCheck, Bot };
@@ -44,56 +44,76 @@ ${skillsAddCommand({ source: 'github' })}`;
 ---
 
 <section class="relative py-16 sm:py-24 lg:py-32 px-6 overflow-x-clip">
-	<!-- Ambient glow -->
-	<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full bg-neon-violet/5 blur-[140px] pointer-events-none"></div>
+    <!-- Ambient glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full bg-neon-violet/5 blur-[140px] pointer-events-none"></div>
 
-	<div class="relative max-w-5xl mx-auto min-w-0">
-		<!-- Section header -->
-		<div class="text-center mb-10 sm:mb-16 lg:mb-20">
-			<p class="reveal font-mono text-xs text-neon-cyan tracking-[0.3em] uppercase mb-4">AI Agent Integration</p>
-			<h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-800 text-white tracking-tight">
-				Built for Bots, Used&nbsp;by&nbsp;Humans
-			</h2>
-			<p class="reveal reveal-delay-2 mt-4 max-w-xl mx-auto text-mist">
-				Install elite agent skills into any supported coding assistant with a single command.
-			</p>
-		</div>
+    <div class="relative max-w-5xl mx-auto min-w-0">
+        <!-- Section header -->
+        <div class="text-center mb-10 sm:mb-16 lg:mb-20">
+            <p class="reveal font-mono text-xs text-neon-cyan tracking-[0.3em] uppercase mb-4">
+                AI Agent Integration
+            </p>
+            <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-800 text-white tracking-tight">
+                Built for Bots, Used&nbsp;by&nbsp;Humans
+            </h2>
+            <p class="reveal reveal-delay-2 mt-4 max-w-xl mx-auto text-mist">
+                Install elite agent skills into any supported coding assistant
+                with a single command.
+            </p>
+        </div>
 
-		<!-- Two-column layout: features + code -->
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-			<!-- Feature cards -->
-			<div class="space-y-6">
-				{features.map((feature, i) => {
-					const Icon = iconMap[feature.icon as keyof typeof iconMap];
-					return (
-						<FeatureCard title={feature.title} description={feature.description} index={i}>
-							<Icon slot="icon" class="size-6" aria-hidden="true" />
-						</FeatureCard>
-					);
-				})}
-			</div>
+        <!-- Two-column layout: features + code -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <!-- Feature cards -->
+            <div class="space-y-6">
+                {features.map((feature, i) => {
+                    const Icon = iconMap[feature.icon as keyof typeof iconMap];
+                    return (
+                        <FeatureCard
+                            title={feature.title}
+                            description={feature.description}
+                            index={i}
+                        >
+                            <Icon
+                                slot="icon"
+                                class="size-6"
+                                aria-hidden="true"
+                            />
+                        </FeatureCard>
+                    );
+                })}
+            </div>
 
-			<!-- Code preview -->
-			<TerminalBlock label="terminal" class="reveal reveal-delay-2 scroll-border-trace min-w-0">
-				<pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-cloud"><code class="whitespace-pre" set:text={codeSnippet} /></pre>
-			</TerminalBlock>
-		</div>
+            <!-- Code preview -->
+            <TerminalBlock
+                label="terminal"
+                class="reveal reveal-delay-2 scroll-border-trace min-w-0"
+            >
+                <pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-cloud"><code class="whitespace-pre" set:text={codeSnippet} /></pre>
+            </TerminalBlock>
+        </div>
 
-		<!-- Agent prompt panel -->
-		<div class="reveal reveal-delay-4 mt-12 mx-auto max-w-2xl electron-border scroll-sheen neon-hover rounded-2xl border border-border bg-surface p-4 sm:p-6 min-w-0">
-			<p class="font-mono text-xs text-ghost tracking-wider mb-3">Tell your agent:</p>
-			<div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-slate-mid bg-abyss px-4 py-3 min-w-0">
-				<code class="flex-1 min-w-0 font-mono text-sm text-neon-cyan select-all break-words">{agentPrompt}</code>
-				<button
-					type="button"
-					class="copy-btn shrink-0 min-h-11 min-w-[4.5rem] text-center rounded border border-slate-mid px-2.5 py-1.5 font-mono text-xs text-ghost hover:border-neon-cyan-dim hover:text-neon-cyan transition-all"
-					data-copy={agentPrompt}
-				>
-					Copy
-				</button>
-			</div>
-		</div>
-	</div>
+        <!-- Agent prompt panel -->
+        <div class="reveal reveal-delay-4 mt-12 mx-auto max-w-2xl electron-border scroll-sheen neon-hover rounded-2xl border border-border bg-surface p-4 sm:p-6 min-w-0">
+            <p class="font-mono text-xs text-ghost tracking-wider mb-3">
+                Tell your agent:
+            </p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-slate-mid bg-abyss px-4 py-3 min-w-0">
+                <code class="flex-1 min-w-0 font-mono text-sm text-neon-cyan select-all break-words">
+                    {agentPrompt}
+                </code>
+                <button
+                    type="button"
+                    class="copy-btn shrink-0 min-h-11 min-w-[4.5rem] text-center rounded border border-slate-mid px-2.5 py-1.5 font-mono text-xs text-ghost hover:border-neon-cyan-dim hover:text-neon-cyan transition-all"
+                    data-copy={agentPrompt}
+                >
+                    Copy
+                </button>
+            </div>
+        </div>
+    </div>
 </section>
 
-<script>import '../../../scripts/copy-btn';</script>
+<script>
+    import '../../../scripts/copy-btn';
+</script>

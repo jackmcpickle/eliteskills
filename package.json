@@ -37,8 +37,8 @@
         "build:well-known": "pnpm exec vite-node scripts/build-well-known-skills.ts",
         "test:flow": "pnpm vitest && pnpm test:e2e",
         "test:ci": "pnpm run check && pnpm vitest && pnpm test:e2e && pnpm test:llm && pnpm test:live-agent",
-        "preview": "wrangler dev",
-        "deploy": "pnpm build && wrangler deploy",
+        "preview": "astro preview",
+        "deploy": "pnpm build && cf deploy --prebuilt",
         "dev": "pnpm build:well-known && astro dev",
         "update:structure": "pnpm exec vite-node scripts/update-skill-structure.ts",
         "build:og": "pnpm exec vite-node scripts/build-og-images.ts",
@@ -69,6 +69,7 @@
         "@playwright/test": "^1.58.2",
         "@types/node": "^26.0.0",
         "@vitest/coverage-v8": "^5.0.0",
+        "cf": "^1.4.0",
         "commit-and-tag-version": "^13.0.0",
         "conventional-changelog-conventionalcommits": "^10.0.0",
         "dotenv": "^18.0.0",
@@ -79,8 +80,7 @@
         "oxlint-tsgolint": "^7.0.0",
         "prettier-plugin-astro": "^1.0.0",
         "vite-node": "^6.0.0",
-        "vitest": "^5.0.0",
-        "wrangler": "^4.67.0"
+        "vitest": "^5.0.0"
     },
     "lint-staged": {
         "**/*.{ts,tsx,js,mjs,cjs,astro}": [

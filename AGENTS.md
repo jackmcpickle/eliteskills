@@ -9,7 +9,7 @@ An Astro site with tailwindcss, deployed to cloudflare using drizzle and cloudfl
 ```bash
 # Development
 pnpm dev                 # Start dev server on port 3000
-pnpm build               # Production build (astro and wrangler )
+pnpm build               # Production build (astro, output in .cloudflare/output)
 pnpm preview             # Preview production build
 
 # Testing & Quality

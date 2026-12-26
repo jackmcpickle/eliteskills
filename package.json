@@ -1,6 +1,6 @@
 {
     "name": "eliteskills",
-    "version": "1.4.24",
+    "version": "1.4.25",
     "description": "High-quality agent skills for AI coding assistants.",
     "homepage": "https://eliteskills.ai",
     "license": "MIT",
@@ -48,12 +48,12 @@
         "astro": "astro"
     },
     "dependencies": {
-        "@astrojs/check": "^0.9.6",
-        "@astrojs/cloudflare": "^12.6.12",
+        "@astrojs/check": "^0.9.12",
+        "@astrojs/cloudflare": "^14.4.11",
         "@astrojs/sitemap": "^3.7.0",
         "@lucide/astro": "^1.0.0",
         "@tailwindcss/vite": "^4.2.0",
-        "astro": "^5.17.1",
+        "astro": "^7.0.0",
         "fflate": "^0.8.2",
         "sharp": "^0.35.0",
         "tailwindcss": "^4.2.0",
@@ -74,7 +74,7 @@
         "dotenv": "^18.0.0",
         "husky": "^9.1.7",
         "lint-staged": "^17.0.0",
-        "oxfmt": "^0.74.0",
+        "oxfmt": "^0.84.0",
         "oxlint": "^1.49.0",
         "oxlint-tsgolint": "^7.0.0",
         "prettier-plugin-astro": "^1.0.0",
@@ -85,7 +85,7 @@
     "lint-staged": {
         "**/*.{ts,tsx,js,mjs,cjs,astro}": [
             "oxfmt --write --no-error-on-unmatched-pattern",
-            "oxlint --fix --quiet"
+            "oxlint --fix --quiet --no-error-on-unmatched-pattern"
         ],
         "**/*.{md,json,css,html}": [
             "oxfmt --write --no-error-on-unmatched-pattern"

@@ -85,7 +85,7 @@
     "lint-staged": {
         "**/*.{ts,tsx,js,mjs,cjs,astro}": [
             "oxfmt --write --no-error-on-unmatched-pattern",
-            "oxlint --fix --quiet"
+            "oxlint --fix --quiet --no-error-on-unmatched-pattern"
         ],
         "**/*.{md,json,css,html}": [
             "oxfmt --write --no-error-on-unmatched-pattern"

@@ -1,32 +1,34 @@
 ---
 export const prerender = true;
 
-import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SkillsHero, SkillsList, SkillsFooter } from '@/modules/skills';
 
-const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const skills = (await getCollection('skills')).sort(
+    (a, b) => a.data.order - b.data.order,
+);
 
 const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'ItemList',
-	name: 'Elite AI Skills',
-	description: 'Precision-engineered AI instruction sets for builders.',
-	itemListElement: skills.map((skill, i) => ({
-		'@type': 'ListItem',
-		position: i + 1,
-		name: skill.data.title,
-		description: skill.data.description,
-	})),
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Elite AI Skills',
+    description: 'Precision-engineered AI instruction sets for builders.',
+    itemListElement: skills.map((skill, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: skill.data.title,
+        description: skill.data.description,
+    })),
 };
 ---
 
 <BaseLayout
-	title="Skills — Elite Skills"
-	description="Twelve precision-engineered AI instruction sets covering React, backend, style, review, testing, deploy, and more."
-	jsonLd={jsonLd}
+    title="Skills — Elite Skills"
+    description="Twelve precision-engineered AI instruction sets covering React, backend, style, review, testing, deploy, and more."
+    jsonLd={jsonLd}
 >
-	<SkillsHero />
-	<SkillsList />
-	<SkillsFooter />
+    <SkillsHero />
+    <SkillsList />
+    <SkillsFooter />
 </BaseLayout>

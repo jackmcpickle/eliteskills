@@ -1,6 +1,6 @@
 {
     "name": "eliteskills",
-    "version": "1.4.25",
+    "version": "1.4.27",
     "description": "High-quality agent skills for AI coding assistants.",
     "homepage": "https://eliteskills.ai",
     "license": "MIT",
@@ -103,7 +103,7 @@
             ]
         }
     },
-    "packageManager": "pnpm@10.34.10",
+    "packageManager": "pnpm@12.31.0",
     "commit-and-tag-version": {
         "releaseCommitMessageFormat": "chore(release): {{currentTag}} [skip ci]",
         "scripts": {

@@ -18,6 +18,9 @@ export default defineConfig({
         plugins: [tailwindcss()],
     },
 
+    // Astro 7's 'jsx' default drops spaces between text and inline tags.
+    compressHTML: true,
+
     // Unused; leaving it on makes the adapter provision a KV namespace on deploy.
     session: false,
 

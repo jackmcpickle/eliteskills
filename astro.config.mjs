@@ -2,7 +2,7 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 // @ts-check
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,6 +17,9 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
     },
+
+    // Unused; leaving it on makes the adapter provision a KV namespace on deploy.
+    session: false,
 
     adapter: cloudflare({
         imageService: 'compile',

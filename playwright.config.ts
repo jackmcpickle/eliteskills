@@ -1,6 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4321;
+// `worker` serves the production build; run `pnpm build` first.
+const IS_WORKER = process.env.E2E_TARGET === 'worker';
+const PORT = IS_WORKER ? 4322 : 4321;
+const SERVE_COMMAND = IS_WORKER
+    ? `pnpm preview --ip 127.0.0.1 --port ${PORT}`
+    : `pnpm dev --host 127.0.0.1 --port ${PORT}`;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
@@ -8,7 +13,7 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 0,
-    workers: process.env.CI ? 1 : undefined,
+    workers: process.env.CI ? 2 : undefined,
     reporter: process.env.CI
         ? [['html', { open: 'never' }], ['github']]
         : 'html',
@@ -24,7 +29,7 @@ export default defineConfig({
         },
     ],
     webServer: {
-        command: `pnpm dev --host 127.0.0.1 --port ${PORT}`,
+        command: SERVE_COMMAND,
         url: BASE_URL,
         reuseExistingServer: !process.env.CI,
         timeout: process.env.CI ? 120_000 : 30_000,

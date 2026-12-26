@@ -1,5 +1,5 @@
 ---
-import { skillDir } from "@/utils/skill-command";
+import { skillDir } from '@/utils/skill-command';
 
 interface Props {
     slug: string;
@@ -15,51 +15,44 @@ function buildTree(paths: string[]): string {
     for (let i = 0; i < paths.length; i += 1) {
         const path = paths[i];
         if (!path) continue;
-        const depth = path.split("/").length - 1;
+        const depth = path.split('/').length - 1;
         const isLast =
             i === paths.length - 1 ||
             !paths[i + 1]?.startsWith(
-                path.split("/").slice(0, -1).join("/") + "/",
+                path.split('/').slice(0, -1).join('/') + '/',
             );
-        const isDir = path.endsWith("/");
+        const isDir = path.endsWith('/');
         const name = isDir
-            ? path.split("/").filter(Boolean).pop() + "/"
-            : path.split("/").pop();
+            ? path.split('/').filter(Boolean).pop() + '/'
+            : path.split('/').pop();
         const indent =
             depth > 0
-                ? "│   ".repeat(depth - 1) + (isLast ? "└── " : "├── ")
+                ? '│   '.repeat(depth - 1) + (isLast ? '└── ' : '├── ')
                 : i === paths.length - 1
-                  ? "└── "
-                  : "├── ";
+                  ? '└── '
+                  : '├── ';
         lines.push(indent + name);
     }
 
-    return lines.join("\n");
+    return lines.join('\n');
 }
 
 const treeOutput = buildTree(structure);
 ---
 
 <section class="mt-12">
-    <h2
-        class="font-mono text-xs text-neon-amber tracking-[0.3em] uppercase mb-5"
-    >
+    <h2 class="font-mono text-xs text-neon-amber tracking-[0.3em] uppercase mb-5">
         Skill Structure
     </h2>
-    <div
-        class="scan-line relative rounded-2xl border border-border bg-surface overflow-hidden max-w-full"
-    >
-        <div
-            class="flex items-center gap-2 px-4 sm:px-5 py-3 border-b border-border bg-surface-hover"
-        >
+    <div class="scan-line relative rounded-2xl border border-border bg-surface overflow-hidden max-w-full">
+        <div class="flex items-center gap-2 px-4 sm:px-5 py-3 border-b border-border bg-surface-hover">
             <div class="size-3 rounded-full bg-red-400/60"></div>
             <div class="size-3 rounded-full bg-neon-amber/60"></div>
             <div class="size-3 rounded-full bg-neon-green/60"></div>
             <span class="ml-2 font-mono text-[11px] text-ghost">tree</span>
         </div>
         <div class="min-w-0 overflow-x-auto overscroll-x-contain">
-            <pre
-                class="p-4 sm:p-5 font-mono text-xs leading-relaxed text-cloud whitespace-pre-wrap break-words"><code set:text={treeOutput} /></pre>
+            <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed text-cloud whitespace-pre-wrap break-words"><code set:text={treeOutput} /></pre>
         </div>
     </div>
 </section>

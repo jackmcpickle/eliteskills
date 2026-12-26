@@ -1,6 +1,6 @@
 ---
 import TerminalBlock from '@/components/TerminalBlock.astro';
-import { skillSlashCommand } from "@/utils/skill-command";
+import { skillSlashCommand } from '@/utils/skill-command';
 
 interface Props {
     slug: string;
@@ -12,18 +12,14 @@ const command = skillSlashCommand(slug);
 ---
 
 <section class="mt-12">
-    <h2
-        class="font-mono text-xs text-neon-amber tracking-[0.3em] uppercase mb-5"
-    >
+    <h2 class="font-mono text-xs text-neon-amber tracking-[0.3em] uppercase mb-5">
         Example Prompts
     </h2>
     <div class="grid grid-cols-1 gap-4">
-        {
-            examples.map((example) => (
-                <TerminalBlock label={example.label}>
-                    <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed text-cloud"><code class="whitespace-pre-wrap break-words"><span class="text-neon-cyan select-none">&gt; </span>{command} {example.command}</code></pre>
-                </TerminalBlock>
-            ))
-        }
+        {examples.map((example) => (
+            <TerminalBlock label={example.label}>
+                <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed text-cloud"><code class="whitespace-pre-wrap break-words"><span class="text-neon-cyan select-none">&gt; </span>{command} {example.command}</code></pre>
+            </TerminalBlock>
+        ))}
     </div>
 </section>

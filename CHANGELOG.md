@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.0](https://github.com/jackmcpickle/eliteskills/compare/v1.4.32...v1.5.0) (2026-12-27)
+
+### Features
+
+- **contact:** email form messages instead of logging them ([#133](https://github.com/jackmcpickle/eliteskills/issues/133)) ([61255c2](https://github.com/jackmcpickle/eliteskills/commit/61255c2ad895b0de3e1c5b4c4641a2360a4d7a4a))
+
 ## [1.4.32](https://github.com/jackmcpickle/eliteskills/compare/v1.4.31...v1.4.32) (2026-12-27)
 
 ## [1.4.31](https://github.com/jackmcpickle/eliteskills/compare/v1.4.30...v1.4.31) (2026-12-27)

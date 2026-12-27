@@ -8,7 +8,7 @@
     "packageRules": [
         {
             "description": "Time for a bad release to be caught. pnpm refuses anything under 24 hours old.",
-            "matchDatasources": ["npm"],
+            "matchPackageNames": ["*"],
             "minimumReleaseAge": "7 days"
         },
         {

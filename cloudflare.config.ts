@@ -10,6 +10,13 @@ export default defineConfig({
         previewUrls: false,
         observability: { enabled: true },
         domains: ['eliteskills.ai', 'www.eliteskills.ai'],
-        env: { ASSETS: bindings.assets() },
+        env: {
+            ASSETS: bindings.assets(),
+            // Free to a verified address; needs only Email Routing on the domain.
+            CONTACT_EMAIL: bindings.sendEmail({
+                destinationAddress: 'jack@mcpickle.com.au',
+                allowedSenderAddresses: ['contact@eliteskills.ai'],
+            }),
+        },
     },
 });

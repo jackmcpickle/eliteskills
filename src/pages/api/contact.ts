@@ -1,12 +1,21 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 
+// Both must match cloudflare.config.ts, which allows no others.
+const TO = 'jack@mcpickle.com.au';
+const FROM = 'contact@eliteskills.ai';
+
 const contactSchema = z.object({
-    name: z.string().trim().min(1, 'Name required.'),
+    name: z.string().trim().min(1, 'Name required.').max(200, 'Name too long.'),
     email: z.string().trim().pipe(z.email('Email invalid.')),
-    message: z.string().trim().min(1, 'Message required.'),
+    message: z
+        .string()
+        .trim()
+        .min(1, 'Message required.')
+        .max(10_000, 'Message too long.'),
 });
 
 function jsonError(message: string, status = 400): Response {
@@ -51,8 +60,20 @@ export const POST: APIRoute = async ({ request }) => {
         );
     }
 
-    // eslint-disable-next-line no-console -- contact form logging
-    console.warn('Contact form submission:', parsed.data);
+    const { name, email, message } = parsed.data;
+    try {
+        await env.CONTACT_EMAIL.send({
+            from: { name: 'Elite Skills contact form', email: FROM },
+            to: TO,
+            replyTo: email,
+            subject: `Contact form: ${name.replaceAll(/\s+/g, ' ')}`,
+            text: `From: ${name} <${email}>\n\n${message}`,
+        });
+    } catch (error) {
+        // eslint-disable-next-line no-console -- the error, never the message
+        console.error('Contact email failed:', error);
+        return jsonError('Message not sent. Please try again later.', 502);
+    }
 
     return jsonOk();
 };

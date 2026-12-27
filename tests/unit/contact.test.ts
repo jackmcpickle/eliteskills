@@ -2,8 +2,10 @@ import type { APIContext } from 'astro';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '@/pages/api/contact';
 
-const { send } = vi.hoisted(() => ({ send: vi.fn() }));
-vi.mock('cloudflare:workers', () => ({ env: { CONTACT_EMAIL: { send } } }));
+const { send, limit } = vi.hoisted(() => ({ send: vi.fn(), limit: vi.fn() }));
+vi.mock('cloudflare:workers', () => ({
+    env: { CONTACT_EMAIL: { send }, CONTACT_LIMIT: { limit } },
+}));
 
 const VALID = { name: 'Ada', email: 'ada@example.com', message: 'Hello' };
 
@@ -23,6 +25,7 @@ function form(fields: Record<string, string>): FormData {
 
 describe('POST /api/contact', () => {
     beforeEach(() => {
+        limit.mockReset().mockResolvedValue({ success: true });
         send.mockReset().mockResolvedValue({ messageId: 'id' });
         for (const level of ['log', 'warn', 'error'] as const) {
             vi.spyOn(console, level).mockImplementation(() => {});
@@ -44,6 +47,16 @@ describe('POST /api/contact', () => {
                 text: 'From: Ada <ada@example.com>\n\nHello',
             }),
         );
+    });
+
+    it('sends nothing past the rate limit', async () => {
+        limit.mockResolvedValue({ success: false });
+        const res = await post(form(VALID));
+        expect(res.status).toBe(429);
+        expect(await res.json()).toEqual({
+            error: 'Too many messages. Try again in a minute.',
+        });
+        expect(send).not.toHaveBeenCalled();
     });
 
     it('keeps a name on one line of the subject', async () => {

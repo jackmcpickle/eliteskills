@@ -62,6 +62,11 @@ export const POST: APIRoute = async ({ request }) => {
 
     const { name, email, message } = parsed.data;
     try {
+        // One count for everyone: it protects the inbox, however many senders.
+        const { success } = await env.CONTACT_LIMIT.limit({ key: 'contact' });
+        if (!success) {
+            return jsonError('Too many messages. Try again in a minute.', 429);
+        }
         await env.CONTACT_EMAIL.send({
             from: { name: 'Elite Skills contact form', email: FROM },
             to: TO,

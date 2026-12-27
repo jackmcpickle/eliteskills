@@ -17,6 +17,11 @@ export default defineConfig({
                 destinationAddress: 'jack@mcpickle.com.au',
                 allowedSenderAddresses: ['contact@eliteskills.ai'],
             }),
+            // Counted per Cloudflare location, over a minute.
+            CONTACT_LIMIT: bindings.rateLimit({
+                namespace: '774101',
+                simple: { limit: 5, period: 60 },
+            }),
         },
     },
 });

@@ -4,5 +4,6 @@
 declare namespace Cloudflare {
     interface Env {
         CONTACT_EMAIL: SendEmail;
+        CONTACT_LIMIT: RateLimit;
     }
 }

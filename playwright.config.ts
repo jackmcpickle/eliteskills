@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
 const IS_WORKER = process.env.E2E_TARGET === 'worker';
 const PORT = IS_WORKER ? 4322 : 4321;
 const SERVE_COMMAND = IS_WORKER
-    ? `pnpm preview --ip 127.0.0.1 --port ${PORT}`
+    ? `pnpm preview --host 127.0.0.1 --port ${PORT}`
     : `pnpm dev --host 127.0.0.1 --port ${PORT}`;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
@@ -30,6 +30,8 @@ export default defineConfig({
     ],
     webServer: {
         command: SERVE_COMMAND,
+        // Astro backgrounds its servers when run by an AI agent; keep them attached.
+        env: { ASTRO_DEV_BACKGROUND: '0', ASTRO_PREVIEW_BACKGROUND: '0' },
         url: BASE_URL,
         reuseExistingServer: !process.env.CI,
         timeout: process.env.CI ? 120_000 : 30_000,

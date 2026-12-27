@@ -1,10 +1,17 @@
 {
-  "extends": "astro/tsconfigs/strictest",
-  "compilerOptions": {
-      "paths": {
-          "@/*": ["./src/*"]
+    "extends": "astro/tsconfigs/strictest",
+    "compilerOptions": {
+        "paths": {
+            "@/*": ["./src/*"]
         }
     },
     "include": [".astro/types.d.ts", "./src/**/*.*"],
-    "exclude": ["dist", "coverage", ".wrangler", ".claude", ".vscode"],
+    "exclude": [
+        "dist",
+        "coverage",
+        ".wrangler",
+        ".cloudflare",
+        ".claude",
+        ".vscode"
+    ]
 }

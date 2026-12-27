@@ -96,7 +96,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Validate deploy bundle
-        run: pnpm exec wrangler deploy --dry-run
+        run: pnpm exec cf deploy --prebuilt --dry-run
       - name: Install Playwright browsers
         run: pnpm exec playwright install chromium --with-deps
       - name: Run site e2e against built worker

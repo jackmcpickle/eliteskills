@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.31](https://github.com/jackmcpickle/eliteskills/compare/v1.4.30...v1.4.31) (2026-12-27)
+
+### Bug Fixes
+
+- **deps:** update cloudflare adapter to v15 and move to cf cli ([#129](https://github.com/jackmcpickle/eliteskills/issues/129)) ([5d42f72](https://github.com/jackmcpickle/eliteskills/commit/5d42f72e82dab80c62bccc6ed1f970fe58b98388))
+
 ## [1.4.30](https://github.com/jackmcpickle/eliteskills/compare/v1.4.29...v1.4.30) (2026-12-26)
 
 ## [1.4.29](https://github.com/jackmcpickle/eliteskills/compare/v1.4.28...v1.4.29) (2026-12-26)

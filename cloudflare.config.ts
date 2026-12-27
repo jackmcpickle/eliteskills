@@ -10,6 +10,18 @@ export default defineConfig({
         previewUrls: false,
         observability: { enabled: true },
         domains: ['eliteskills.ai', 'www.eliteskills.ai'],
-        env: { ASSETS: bindings.assets() },
+        env: {
+            ASSETS: bindings.assets(),
+            // Free to a verified address; needs only Email Routing on the domain.
+            CONTACT_EMAIL: bindings.sendEmail({
+                destinationAddress: 'jack@mcpickle.com.au',
+                allowedSenderAddresses: ['contact@eliteskills.ai'],
+            }),
+            // Counted per Cloudflare location, over a minute.
+            CONTACT_LIMIT: bindings.rateLimit({
+                namespace: '774101',
+                simple: { limit: 5, period: 60 },
+            }),
+        },
     },
 });

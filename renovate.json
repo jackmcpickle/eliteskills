@@ -1,12 +1,16 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": ["config:recommended", ":semanticCommits"],
-    "minimumReleaseAge": "2 days",
     "automerge": true,
     "platformAutomerge": false,
     "automergeType": "pr",
     "automergeStrategy": "squash",
     "packageRules": [
+        {
+            "description": "Time for a bad release to be caught. pnpm refuses anything under 24 hours old.",
+            "matchPackageNames": ["*"],
+            "minimumReleaseAge": "7 days"
+        },
         {
             "description": "Major versions need a person to merge them.",
             "matchUpdateTypes": ["major"],
